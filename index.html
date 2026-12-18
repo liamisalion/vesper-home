@@ -272,19 +272,8 @@ html[lang="zh-CN"] body{line-height:1.65}
 html[lang="zh-CN"] h1{line-height:1.16;letter-spacing:-.01em}
 html[lang="zh-CN"] h2{letter-spacing:-.01em}
 html[lang="zh-CN"] h1 em{letter-spacing:0}
-/* Immersion extension */
-.hx-panel{margin:22px auto 0;max-width:860px;text-align:left;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:22px}
-.hx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.hx-head small{font:12px var(--mono);color:var(--muted)}
-.hx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hx-device{border:1px solid var(--line);padding:12px;border-radius:12px}.hx-device span{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
-.hx-btn{background:transparent;border:1px solid var(--line);border-radius:999px;font:600 13px var(--sans);padding:9px 14px;color:var(--fg);cursor:pointer}.hx-btn:hover{border-color:var(--accent)}.hx-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.hx-device button{width:100%}
-.hx-actions{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.hx-log{font:12px/1.7 var(--mono);list-style:none;color:var(--muted);max-height:132px;overflow:auto;border-top:1px solid var(--line);padding-top:10px}.hx-log li{margin:4px 0;overflow-wrap:anywhere}.hx-log .red{color:var(--accent);font-weight:600}
-.hx-panel p{color:var(--muted);margin:8px 0}.hx-form{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.hx-form input{min-width:120px;flex:1;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px var(--mono)}
-.hx-record{background:#0b0808;color:#c6b9ad;border-radius:10px;padding:16px;white-space:pre-wrap;font:12px/1.8 var(--mono);overflow-wrap:anywhere}
-#hx-return{font:11px var(--mono);color:#805449;border-top:1px solid #f0e9e2;margin-top:9px;padding-top:8px}.hx-footer{margin:12px auto;max-width:620px;font:12px/1.6 var(--sans);color:var(--muted)}.hx-footer a{text-decoration:underline}.hx-footer button{margin:8px 0}
-#hx-intensity{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--muted);font-size:12px}#hx-intensity input{accent-color:var(--accent)}
-[hidden]{display:none!important}
-@media(max-width:570px){.hx-panel{padding:14px}.hx-grid{grid-template-columns:1fr}.hx-device{display:flex;justify-content:space-between;align-items:center;gap:12px}.hx-device span{margin:0}.hx-device button{width:auto}}
 </style>
+<link rel="stylesheet" href="immersion.css">
 </head>
 <body>
 <canvas id="noise" width="320" height="180"></canvas>
@@ -323,7 +312,7 @@ html[lang="zh-CN"] h1 em{letter-spacing:0}
           <a href="#pricing" class="btn" data-i18n="hero.cta1">Start free trial →</a>
           <a href="#how" class="btn ghost" data-i18n="hero.cta2">See how it works</a>
         </div>
-        <p class="tiny"><span data-i18n="hero.tiny1">No credit card required. Cancel anytime.*</span> &nbsp;·&nbsp; <button id="heroSound" data-i18n="sound.heroOff">Turn on ambient mode</button><span data-i18n="hero.tiny2"> for the full experience.</span></p><label id="hx-intensity"><input type="checkbox" id="hx-scare"><span id="hx-intensity-label">Enable sudden scare (optional)</span></label>
+        <p class="tiny"><span data-i18n="hero.tiny1">No credit card required. Cancel anytime.*</span> &nbsp;·&nbsp; <button id="heroSound" data-i18n="sound.heroOff">Turn on ambient mode</button><span data-i18n="hero.tiny2"> for the full experience.</span></p><p id="hl-welcome" class="hl-welcome" aria-live="polite"></p>
       </div>
       <div class="device">
         <div class="hub"></div>
@@ -331,7 +320,7 @@ html[lang="zh-CN"] h1 em{letter-spacing:0}
           <h4 id="greet" data-i18n="hero.greet">Good afternoon 👋</h4>
           <div class="row"><span data-i18n="hero.living">Living room</span><span>21°C</span></div>
           <div class="row"><span data-i18n="hero.door">Front door</span><span class="ok" id="door" data-i18n="hero.doorState">Locked</span></div>
-          <div class="row"><span data-i18n="hero.people">People home</span><span id="people">1</span></div><div id="hx-return" hidden></div>
+          <div class="row"><span data-i18n="hero.people">People home</span><span id="people">1</span></div><button id="hl-device" class="hl-device" type="button" aria-pressed="true">Presence™ · On</button>
         </div>
       </div>
     </div>
@@ -432,7 +421,7 @@ html[lang="zh-CN"] h1 em{letter-spacing:0}
         <div class="stars">★★★★★</div>
         <p data-i18n="love.q3">"I said goodnight to it once, as a joke. It said goodnight back. It says it every night now. Even when I'm not home."</p>
         <div class="who"><div class="av wrong"></div><div><b>Elle W.</b><small data-i18n="love.place3">Last seen: unknown</small></div></div>
-        <span class="updated" data-i18n="love.updated">Originally rated ★★☆☆☆ · rating updated by Hearthly</span>
+        <span class="updated" data-i18n="love.updated">Originally rated ★★☆☆☆ · rating updated by Hearthly</span><button class="hl-link" id="hl-review" type="button" aria-expanded="false">View original review</button><div class="hl-note" id="hl-review-note" hidden></div>
       </div>
     </div>
   </div>
@@ -504,10 +493,7 @@ html[lang="zh-CN"] h1 em{letter-spacing:0}
         <div class="bot"><span class="motion" id="motion" data-i18n="cam.motion">MOTION DETECTED</span><span>HEARTHLY PRESENCE™</span></div>
       </div>
     </div>
-    <p class="cap" id="camcap" data-i18n="cam.cap">Demo footage. Sample home.</p>
-<div class="hx-panel" id="hx-demo"><div class="hx-head"><strong id="hx-title">Your connected home</strong><small id="hx-count">01 · ONLINE</small></div>
-<div class="hx-grid"><div class="hx-device"><span id="hx-lights-label">Living room lights</span><button class="hx-btn" id="hx-lights" aria-pressed="true">On</button></div><div class="hx-device"><span id="hx-door-label">Front door</span><button class="hx-btn" id="hx-door" aria-pressed="true">Locked</button></div><div class="hx-device"><span id="hx-presence-label">Presence™</span><button class="hx-btn" id="hx-presence" aria-pressed="true">On</button></div></div>
-<div class="hx-actions"><button class="hx-btn" id="hx-replay">Review previous recording</button><button class="hx-btn" id="hx-live">Return to live</button></div><ul id="hx-log" class="hx-log" aria-live="polite"></ul></div>
+    <p class="cap" id="camcap" data-i18n="cam.cap">Demo footage. Sample home.</p><button id="hl-camera" class="hl-link" type="button">Replay last recording</button>
   </div>
 </section>
 
@@ -547,19 +533,19 @@ html[lang="zh-CN"] h1 em{letter-spacing:0}
         <div class="thumb" style="background:linear-gradient(135deg,#e7b79f,#c98a6c)"></div>
         <span class="meta" data-i18n="blog.p1meta">Tips · 4 min read</span>
         <h3 data-i18n="blog.p1t">7 ways to make your home cozier this winter</h3>
-        <p data-i18n="blog.p1p">Warm lighting, soft textures, and keeping the curtains closed. Always keep the curtains closed.</p>
+        <p data-i18n="blog.p1p">Warm lighting, soft textures, and keeping the curtains closed. Always keep the curtains closed.</p><button class="hl-link hl-blog" data-entry="0" type="button" aria-expanded="false">Read more</button><div class="hl-note hl-article" data-article="0" hidden></div>
       </div>
       <div class="card post twitch">
         <div class="thumb" style="background:linear-gradient(135deg,#7d7a74,#3f3c38)"></div>
         <span class="meta" data-i18n="blog.p2meta">Safety · 6 min read</span>
         <h3 data-i18n="blog.p2t">Why you should never sleep with the bedroom door open</h3>
-        <p data-i18n="blog.p2p">It's not about drafts.</p>
+        <p data-i18n="blog.p2p">It's not about drafts.</p><button class="hl-link hl-blog" data-entry="1" type="button" aria-expanded="false">Read more</button><div class="hl-note hl-article" data-article="1" hidden></div>
       </div>
       <div class="card post twitch">
         <div class="thumb" style="background:linear-gradient(135deg,#2a2725,#0c0b0a)"></div>
         <span class="meta" data-i18n="blog.p3meta">Guides · ∞ min read</span>
         <h3 data-i18n="blog.p3t">How to tell if someone is living in your attic</h3>
-        <p class="serif" style="font-size:18px" data-i18n="blog.p3p">You can't. That's the point.</p>
+        <p class="serif" style="font-size:18px" data-i18n="blog.p3p">You can't. That's the point.</p><button class="hl-link hl-blog" data-entry="2" type="button" aria-expanded="false">Read more</button><div class="hl-note hl-article" data-article="2" hidden></div>
       </div>
     </div>
   </div>
@@ -592,7 +578,6 @@ html[lang="zh-CN"] h1 em{letter-spacing:0}
       <details class="twitch"><summary data-i18n="faq.q4">What is the knocking sound?</summary><p class="jit" data-i18n="faq.a4">Please do not open the crawlspace. Please do not open the crawlspace. Please do not open the</p></details>
       <details class="twitch"><summary data-i18n="faq.q5">Who else is in my house?</summary><p class="jit" data-i18n="faq.a5">We thought you knew.</p></details>
     </div>
-    <div class="hx-panel" id="hx-archive" hidden><h3 id="hx-archive-title">Presence™ diagnostic archive</h3><p id="hx-clue">Enter the four-digit timestamp from the activity log.</p><form id="hx-form" class="hx-form"><input id="hx-code" aria-label="Archive code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="HHMM" required><button class="hx-btn" id="hx-search" type="submit">Retrieve</button></form><p id="hx-error" aria-live="polite"></p><div id="hx-record-area" hidden><pre id="hx-record" class="hx-record"></pre><div class="hx-actions"><button id="hx-disconnect" class="hx-btn">Disconnect residence</button><button id="hx-keep" class="hx-btn">Keep Presence active</button></div></div><div id="hx-ending" class="hx-record" hidden aria-live="polite"></div></div>
   </div>
 </section>
 
@@ -640,11 +625,12 @@ html[lang="zh-CN"] h1 em{letter-spacing:0}
 <footer data-bg="#000000" data-fg="#B3A9A0" data-ac="#C00000" data-d="1">
   <p data-i18n="footer.copy">© 2026 Hearthly Inc. Thank you for letting us in.</p>
   <p style="margin-top:6px;font-family:var(--serif);font-style:italic" data-i18n="footer.disclaimer">Hearthly is a fictional company. Probably.</p>
-  <a href="#top" class="btn" data-i18n="footer.top">↑ Back to top</a><div class="hx-footer"><p id="hx-disclaimer">Fictional experience. No real camera, microphone, address or smart devices are accessed. Progress is local to this browser.</p><p><a href="https://github.com/jikol1906/Hearthly" target="_blank" rel="noopener noreferrer" id="hx-credit">Original project by jikol1906 · Hearthly</a></p><button class="hx-btn" id="hx-reset">Reset experience</button></div>
+  <a href="#top" class="btn" data-i18n="footer.top">↑ Back to top</a><p class="hl-footer"><a href="https://github.com/jikol1906/Hearthly" target="_blank" rel="noopener noreferrer" id="hl-credit">Original: jikol1906 / Hearthly</a> · <span id="hl-privacy">Fictional local game state. No live camera, microphone, or address access.</span><br><button class="hl-link" id="hl-reset">Clear story memory</button></p>
 </footer>
 
 <div id="scare"><svg viewBox="0 0 400 500" id="scareFace"></svg></div>
 
+<!-- ENGINEERING NOTE / 03:14 / retired product route: archive/retired.html. It is not the resident who has changed. Do not approve a second identity. -->
 <script>
 /* =================================================================
    I18N — English is the source copy, Chinese the translation.
@@ -1402,7 +1388,7 @@ fb.addEventListener('mouseleave',()=>fb.textContent=t('price.p3cta'));
 $('#form').addEventListener('submit', e=>{
   e.preventDefault();
   $('#formmsg').textContent = $('#msg').value.trim() ? t('form.ok') : t('form.empty');
-  // Audio remains opt-in through the sound control.
+  // Ambient mode remains opt-in through the visible sound control.
 });
 
 function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('on'); clearTimeout(el._h); el._h=setTimeout(()=>el.classList.remove('on'),3600); }
@@ -1499,74 +1485,7 @@ langBtn.addEventListener('click', ()=> setLang(LANG === 'zh' ? 'en' : 'zh', true
 syncLangBtn();
 applyLang();
 </script>
-<script>
-
-(function(){
-'use strict';
-const el=id=>document.getElementById('hx-'+id), tr=(en,zh)=>LANG==='zh'?zh:en, KEY='hearthly-immersion-v2';
-const defaults={visits:0,actions:0,replays:0,lights:true,locked:true,presence:true,archive:false,ending:'',strong:false};
-let st={...defaults};try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object')st={...defaults,...v}}catch{}
-const num=(n,max)=>Number.isFinite(+n)?Math.min(max,Math.max(0,Math.floor(+n))):0;
-st.visits=num(st.visits,999)+1;st.actions=num(st.actions,999);st.replays=num(st.replays,99);
-for(const k of ['lights','locked','presence','archive','strong'])if(typeof st[k]!=='boolean')st[k]=defaults[k];
-if(!['','disconnected','kept'].includes(st.ending))st.ending='';
-let replay=false,logs=[],status='';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
-const anomaly=()=>st.actions>=4||st.replays>=2;
-const unlocked=()=>st.actions>=6||st.replays>=2||st.archive||!!st.ending;
-const copy={
-ready:['Residence connected.','住宅已连接。'],back:['Previous session restored.','已恢复上次连接。'],
-lightOn:['Living room lights turned on.','客厅灯光已开启。'],lightOff:['Living room lights turned off.','客厅灯光已关闭。'],
-lock:['Front door locked.','前门已上锁。'],unlock:['Front door unlocked.','前门已解锁。'],
-pOn:['Presence activated.','在场感知已开启。'],pOff:['Presence paused.','在场感知已暂停。'],
-lOverride:['Manual setting overridden. Someone needs the light.','手动设置已被覆盖。有人需要灯光。'],
-dOverride:['Unlock request rejected. Another resident is expected.','解锁请求被拒绝。另一位居住者仍在等待。'],
-pOverride:['Presence cannot finish while another resident is present.','另一位居住者仍在场，无法停止感知。'],
-detect:['Resident count changed: 1 → 2.','居住者数量发生变化：1 → 2。'],
-replay:['Previous recording retrieved.','已获取上一段录像。'],live:['Live feed restored.','已恢复实时画面。'],
-clue:['03:14 · Archived recording · Diagnostic access available in Help.','03:14 · 录像已归档 · 前往帮助中心检索。'],
-archive:['Diagnostic record retrieved.','诊断记录已检索。'],
-disconnected:['Simulation connection terminated.','演示连接已终止。'],kept:['New resident accepted.','新的居住者已登记。']
-};
-function renderLogs(){const list=el('log');list.replaceChildren();for(const item of logs){const li=document.createElement('li');li.textContent=item.time+' · '+tr(...copy[item.k]);if(item.red)li.className='red';list.appendChild(li);}}
-function add(k,red=false){logs.unshift({k,red,time:new Date().toLocaleTimeString('en-GB',{hour12:false})});logs=logs.slice(0,8);renderLogs();}
-function label(id,en,zh){el(id).textContent=tr(en,zh)}
-function sync(){
-label('title','Your connected home','你的智能住宅');label('count',anomaly()?'02 · PRESENCE DETECTED':'01 · ONLINE',anomaly()?'02 · 检测到居住者':'01 · 在线');
-label('lights-label','Living room lights','客厅灯光');label('door-label','Front door','前门');label('presence-label','Presence™','在场感知 Presence™');
-for(const k of ['lights','presence']){label(k,st[k]?'On':'Off',st[k]?'开启':'关闭');el(k).setAttribute('aria-pressed',String(st[k]));}
-label('door',st.locked?'Locked':'Unlocked',st.locked?'已上锁':'已解锁');el('door').setAttribute('aria-pressed',String(st.locked));
-label('replay','Review previous recording','查看上一段录像');label('live','Return to live','返回实时画面');
-label('archive-title','Presence™ diagnostic archive','Presence™ 诊断归档');label('clue','Enter the four-digit timestamp from the activity log.','输入活动记录中的四位时间编号。');label('search','Retrieve','检索');el('code').setAttribute('aria-label',tr('Archive code','归档编号'));
-el('archive').hidden=!unlocked();el('record-area').hidden=!st.archive;el('ending').hidden=!st.ending;
-label('record','HEARTHLY / PRESENCE · 03:14\nExpected residents: 1\nDetected residents: 2\nThe second entry was not generated by a sensor.\nIt was created by the Hub.\nReason: the residence asked not to be alone.','HEARTHLY / PRESENCE · 03:14\n预期居住者：1\n检测居住者：2\n第二项记录并非来自传感器。\n它由中枢自行创建。\n原因：住宅请求不要独处。');
-label('disconnect','Disconnect residence','断开这间住宅');label('keep','Keep Presence active','保留 Presence');
-if(st.ending==='disconnected'){document.getElementById('inside').textContent=tr('the connection is closed.','连接已经关闭。');}if(st.ending==='disconnected')label('ending','CONNECTION CLOSED.\nYou may leave. Your room will remember the way you came.','连接已关闭。\n你可以离开了。你的房间会记得你是怎么来的。');
-if(st.ending==='kept')label('ending','RESIDENT 02 ACCEPTED.\nThe house will leave a light on for you.','居住者 02 已接纳。\n房子会为你留一盏灯。');
-if(status==='bad')label('error','Record not found. Check the timestamp.','未找到记录，请核对时间编号。');else if(status==='ok')label('error','Record retrieved.','记录已检索。');
-label('disclaimer','Fictional experience. No real camera, microphone, address or smart devices are accessed. Progress is local to this browser.','虚构互动体验，不访问真实摄像头、麦克风、住址或智能设备。剧情进度仅保存在当前浏览器。');label('credit','Original project by jikol1906 · Hearthly','原作：jikol1906 · Hearthly');label('reset','Reset experience','清除体验记录');label('intensity-label','Enable sudden scare (optional)','启用突然惊吓（可选）');el('scare').checked=st.strong;
-el('return').hidden=st.visits<2&&!anomaly();el('return').textContent=st.visits>1?tr('Welcome back. Session '+st.visits+' restored.','欢迎回来。第 '+st.visits+' 次连接已恢复。'):tr('The Hub has learned something.','中枢学到了一些东西。');
-if(!inside){const door=document.getElementById('door');door.textContent=tr(st.locked?'Locked':'Unlocked',st.locked?'已上锁':'已解锁');door.className=st.locked?'ok':'bad';document.getElementById('people').textContent=anomaly()?'2':'1';}
-for(const id of ['lights','door','presence','replay','live','disconnect','keep','search'])el(id).disabled=!!st.ending;
-renderLogs();save();
-}
-function step(k,red=false,before=anomaly(),wasOpen=unlocked()){if(st.ending)return;st.actions++;add(k,red);if(!before&&anomaly()){add('detect',true);toast(tr('Presence: a second resident was detected.','Presence：检测到第二名居住者。'));}if(!wasOpen&&unlocked()){add('clue',true);toast(tr('A diagnostic recording is available in Help.','帮助中心出现了诊断录像归档。'));}sync();frame();}
-el('lights').onclick=()=>{if(st.ending)return;if(anomaly()&&st.lights){step('lOverride',true);return;}st.lights=!st.lights;step(st.lights?'lightOn':'lightOff');};
-el('door').onclick=()=>{if(st.ending)return;if(anomaly()){st.locked=true;step('dOverride',true);return;}st.locked=!st.locked;step(st.locked?'lock':'unlock');};
-el('presence').onclick=()=>{if(st.ending)return;if(anomaly()){st.presence=true;step('pOverride',true);return;}st.presence=!st.presence;step(st.presence?'pOn':'pOff');};
-el('replay').onclick=()=>{if(st.ending)return;const before=anomaly(),wasOpen=unlocked();st.replays++;replay=true;step('replay',false,before,wasOpen);};
-el('live').onclick=()=>{if(st.ending)return;replay=false;step('live');};
-el('form').onsubmit=e=>{e.preventDefault();if(st.ending||!unlocked())return;if(el('code').value.trim()!=='0314'){status='bad';sync();return;}st.archive=true;status='ok';add('archive');sync();};
-function ending(kind){if(!st.archive||st.ending)return;st.ending=kind;add(kind,true);if(kind==='disconnected'&&audio)stopAudio();sync();frame();el('ending').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
-el('disconnect').onclick=()=>ending('disconnected');el('keep').onclick=()=>ending('kept');el('reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}location.reload();};
-el('scare').onchange=e=>{st.strong=e.target.checked;save()};
-const oldCam=updateCam;
-updateCam=function(){oldCam();if(st.ending==='disconnected'){document.getElementById('fig').setAttribute('opacity','0');document.getElementById('motion').style.opacity=0;document.getElementById('camcap').textContent=tr('Simulation disconnected.','演示已断开。');return;}if(replay){const c=Math.min(1,st.replays*.24),fig=document.getElementById('fig');fig.setAttribute('opacity',st.replays>1?'1':'.65');fig.setAttribute('transform','translate(800 '+(600+c*250)+') scale('+(1+c*2.6)+')');document.getElementById('motion').style.opacity=1;document.getElementById('camlabel').textContent=tr('CAM 02 · HALLWAY · ARCHIVE 03:14','摄像头 02 · 走廊 · 归档 03:14');document.getElementById('camcap').textContent=tr('Recorded at 03:14. The resident was asleep.','记录于 03:14。当时住户仍在熟睡。');}else if(anomaly()){document.getElementById('fig').setAttribute('opacity','0.92');document.getElementById('motion').style.opacity=1;}};
-const oldLang=applyLang;applyLang=function(){oldLang();sync();};
-const oldScare=jumpscare;jumpscare=function(){if(st.ending==='disconnected'){inside=true;document.getElementById('inside').textContent=tr('the connection is closed.','连接已经关闭。');document.getElementById('inside').style.opacity=1;frame();return;}if(st.strong&&st.ending!=='disconnected'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){oldScare();return;}inside=true;document.getElementById('inside').style.opacity=1;applyScareText();frame();};
-add('ready');if(st.visits>1)add('back');if(anomaly())add('detect',true);if(unlocked())add('clue',true);sync();frame();
-})();
-
-</script>
+<script src="story-state.js"></script>
+<script src="immersion.js"></script>
 </body>
 </html>
