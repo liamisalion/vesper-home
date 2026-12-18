@@ -1,6 +1,6 @@
 # Hearthly — Memory & ARG Edition
 
-Authorized derivative of [jikol1906/Hearthly](https://github.com/jikol1906/Hearthly), based on original `index.html` blob `71342f6a2f53328831c024c7f0883e685b959719`. Original branding, content, scroll progression, CCTV imagery, eyes, translations and visual finale are preserved. Earlier custom Vesper layout and large device panel have been replaced.
+An authorized extension of Hearthly, based on the original `index.html` blob `71342f6a2f53328831c024c7f0883e685b959719`. Original branding, content, scroll progression, CCTV imagery, eyes, translations and visual finale are preserved. Earlier custom Vesper layout and large device panel have been replaced.
 
 ## What's new
 - Browser-local bounded memory: visits, active duration, scroll progress, story-related click sequence, camera revisits, simulated device state, completion and ending.
@@ -15,4 +15,4 @@ Authorized derivative of [jikol1906/Hearthly](https://github.com/jikol1906/Heart
 ## Run
 Serve the repository with a static HTTP server or GitHub Pages (main/root). No backend or build step required. Original Google Fonts links remain.
 
-Original project and artwork: jikol1906 / Hearthly. The archive is a fictional game interface, not an actual administrative system.
+The archive is a fictional game interface, not an actual administrative system.
