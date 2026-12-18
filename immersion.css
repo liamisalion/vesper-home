@@ -1,0 +1,11 @@
+/* Additive styling follows Hearthly's original palette and typography. */
+.hl-welcome{color:var(--muted);font:13px var(--sans);margin-top:12px;min-height:1.3em}
+.hl-device{font:600 11px var(--sans);border:1px solid #e4d9d0;border-radius:5px;padding:5px 7px;background:#faf6f0;color:#685b52;margin-top:7px;width:100%;cursor:pointer}
+.hl-device[aria-pressed="false"]{color:#93534a}.hl-link{font:600 12px var(--sans);display:inline-block;margin-top:9px;background:transparent;border:0;padding:2px 0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}
+.hl-link:focus-visible,.hl-device:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.hl-link:hover{opacity:1}
+.hl-note{padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line);font:13px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+.hl-note a{display:inline-block;text-decoration:underline;color:var(--fg);margin-top:8px}
+.hl-footer{font:12px/1.7 var(--sans);color:var(--muted);margin:16px auto 0;max-width:600px}.hl-footer a{text-decoration:underline}
+.hl-reassigned .av{filter:grayscale(1);background:#45413e!important;color:#928779!important}
+[hidden]{display:none!important}
+@media(max-width:450px){.hl-welcome{font-size:12px}.hl-device{font-size:10px;padding:3px 6px}}
