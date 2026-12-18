@@ -55,5 +55,41 @@ scream=function(){if(audio)master.gain.setTargetAtTime(0,AC.currentTime,.15);};
 const oldWhisper=whisperSound;whisperSound=function(){if(audio&&!document.hidden&&D<.91)oldWhisper();};
 const oldScare=jumpscare;jumpscare=function(){s.complete=true;save();oldScare();};
 setInterval(()=>{if(audio){updateAudio();if(!document.hidden&&Date.now()-active>18000&&D>.15&&D<.91&&Date.now()>stepAt){stepAt=Date.now()+6000+Math.random()*12000;pulse('step');setTimeout(()=>pulse('step'),280+Math.random()*250);}}},1200);
+/* One-way final act. Simulation only: never intercept browser navigation.
+   Escape, Tab, the visible release control and in-page navigation unlock it. */
+(function oneWayFinale(){
+  const threshold=document.getElementById('log');
+  if(!threshold)return;
+  let locked=false,released=false,high=0,correcting=false,lastNotice=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const release=document.createElement('button');
+  release.type='button';release.hidden=true;
+  release.style.cssText='position:fixed;right:18px;bottom:64px;z-index:95;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:12px var(--sans);cursor:pointer;';
+  release.textContent=tr('Release scroll lock','解除滚动限制');
+  document.body.append(release);
+  function limit(){return Math.max(0,document.documentElement.scrollHeight-innerHeight);}
+  function unlock(){locked=false;released=true;release.hidden=true;}
+  function warn(){const t=Date.now();if(t-lastNotice<3800)return;lastNotice=t;toast(tr('There is nothing left behind you. Keep going.','身后已经没有什么了。继续向前。'));}
+  function enforce(){
+    if(released||reduced.matches)return;
+    const y=Math.max(0,scrollY);
+    if(!locked&&y>=threshold.offsetTop-innerHeight*.1){locked=true;high=y;release.textContent=tr('Release scroll lock','解除滚动限制');release.hidden=false;toast(tr('The way back is closed. (Esc to release)','回去的路已经关闭。（Esc 可解除）'));}
+    if(!locked||correcting)return;
+    high=Math.min(limit(),Math.max(high,y));
+    if(y<high-2){correcting=true;window.scrollTo({top:high,behavior:'instant'});requestAnimationFrame(()=>correcting=false);warn();}
+  }
+  addEventListener('scroll',enforce,{passive:true});
+  addEventListener('wheel',e=>{if(locked&&e.deltaY<0&&!e.ctrlKey&&e.cancelable){e.preventDefault();warn();}},{passive:false});
+  addEventListener('keydown',e=>{
+    if(!locked)return;
+    if(e.key==='Escape'||e.key==='Tab'){unlock();return;}
+    if(e.ctrlKey||e.metaKey||e.altKey||e.target?.closest?.('input,textarea,select,[contenteditable],button,a'))return;
+    if(['ArrowUp','PageUp','Home'].includes(e.key)||(e.key===' '&&e.shiftKey)){e.preventDefault();warn();}
+  });
+  document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(locked&&a)unlock();},true);
+  release.addEventListener('click',unlock);
+  addEventListener('resize',()=>{high=Math.min(high,limit());});
+  document.getElementById('lang')?.addEventListener('click',()=>{release.textContent=tr('Release scroll lock','解除滚动限制');});
+})();
 render();frame();
 })();
