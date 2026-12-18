@@ -1,23 +1,18 @@
-# Hearthly — Immersion Edition
+# Hearthly — Memory & ARG Edition
 
-基于 [jikol1906/Hearthly](https://github.com/jikol1906/Hearthly) 原项目进行经授权的增量开发。保留原始品牌、视觉、章节、中英双语、滚动叙事、监控图像和结尾机制。
+Authorized derivative of [jikol1906/Hearthly](https://github.com/jikol1906/Hearthly), based on original `index.html` blob `71342f6a2f53328831c024c7f0883e685b959719`. Original branding, content, scroll progression, CCTV imagery, eyes, translations and visual finale are preserved. Earlier custom Vesper layout and large device panel have been replaced.
 
-## 新增功能
+## What's new
+- Browser-local bounded memory: visits, active duration, scroll progress, story-related click sequence, camera revisits, simulated device state, completion and ending.
+- Contextual reactions to repeat visits, idle time, fast scrolling, camera revisits and repeated device shutdown attempts.
+- ARG: recover the original review, read the blog chronology, find the withdrawn product page and internal lab archive. Original source includes an engineer's note. Three endings depend on the order of discovered clues.
+- Spatial layered audio: gentle original ambience, low-frequency hum, CCTV noise, panned footsteps and relay sounds; final silence replaces the loud scream. Sound is opt-in.
+- Local game data reset at the footer. No real hardware, camera, microphone, address, or personal information collection by the extension.
 
-- 在原有 Presence™ 监控章节增加可操作的灯光、门锁、在场感知控制台。
-- 根据交互及录像回放触发异常住户和指令覆盖。
-- 使用本地浏览器存储记录重访、交互与结局。
-- 增加诊断档案和双分支结局，与原有 03:14 时间线呼应。
-- 突然惊吓改为可选；音效默认关闭，保留原有环境音模式。
-- 保留原作者署名，新增部分不访问摄像头、麦克风、地址或真实智能家居设备。
+## Files
+`index.html` — original homepage with additive hooks; `immersion.css`, `story-state.js`, `immersion.js` — new layer; `archive/retired.html`, `archive/lab.html` — hidden static ARG pages.
 
-## 运行
+## Run
+Serve the repository with a static HTTP server or GitHub Pages (main/root). No backend or build step required. Original Google Fonts links remain.
 
-打开 `index.html` 或使用 GitHub Pages。单 HTML 文件，无需构建或后端。原作 Google Fonts 外链保留。
-
-## 原作信息
-
-- 作者：jikol1906
-- 源码：[Hearthly](https://github.com/jikol1906/Hearthly)
-- 原始体验：[Hearthly](https://jikol1906.github.io/Hearthly/)
-- 基于原始 index.html blob SHA `71342f6a2f53328831c024c7f0883e685b959719` 增量修改。
+Original project and artwork: jikol1906 / Hearthly. The archive is a fictional game interface, not an actual administrative system.
